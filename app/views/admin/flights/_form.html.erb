@@ -1,0 +1,45 @@
+<%= form_with model: [:admin, flight], local: true, class: "form-stack" do |f| %>
+  <% if flight.errors.any? %>
+    <article class="error-box">
+      <h3>Could not save flight:</h3>
+      <ul>
+        <% flight.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </article>
+  <% end %>
+
+  <label>
+    From airport
+    <%= f.collection_select :airport_from_id, @airports, :id, :name, include_blank: false %>
+  </label>
+
+  <label>
+    To airport
+    <%= f.collection_select :airport_to_id, @airports, :id, :name, include_blank: false %>
+  </label>
+
+  <label>
+    Departure time
+    <%= f.datetime_local_field :departure_time, required: true %>
+  </label>
+
+  <label>
+    Arrival time
+    <%= f.datetime_local_field :arrival_time, required: true %>
+  </label>
+
+  <label>
+    Airplane
+    <%= f.collection_select :airplane_id, @airplanes, :id, :model, include_blank: false %>
+  </label>
+
+  <label>
+    Customer
+    <%= f.collection_select :customer_id, @customers, :id, :email, include_blank: "Auto assign placeholder" %>
+  </label>
+
+  <%= f.submit (flight.new_record? ? "Create Flight" : "Update Flight"), class: "btn btn--primary" %>
+  <%= link_to "Cancel", admin_flights_path, class: "btn" %>
+<% end %>

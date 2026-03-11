@@ -1,0 +1,25 @@
+<%= form_with model: [:admin, airport], local: true, class: "form-stack" do |f| %>
+  <% if airport.errors.any? %>
+    <article class="error-box">
+      <h3>Could not save airport:</h3>
+      <ul>
+        <% airport.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </article>
+  <% end %>
+
+  <label>
+    Airport name
+    <%= f.text_field :name, placeholder: "e.g. Kigali International Airport", required: true %>
+  </label>
+
+  <label>
+    Country
+    <%= f.text_field :country, placeholder: "e.g. Rwanda", required: true %>
+  </label>
+
+  <%= f.submit (airport.new_record? ? "Create Airport" : "Update Airport"), class: "btn btn--primary" %>
+  <%= link_to "Cancel", admin_airports_path, class: "btn" %>
+<% end %>

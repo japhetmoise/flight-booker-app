@@ -1,0 +1,66 @@
+<% content_for :title, "Flight Booker | Find Flights" %>
+
+<section class="hero">
+  <div class="hero__content">
+    <p class="eyebrow">Flight Booker</p>
+    <h1>Search flights, book in minutes, and pay with PayPal Express.</h1>
+    <p class="hero__lead">
+      Browse route options by airport and departure date, then complete your booking flow with a modern, clean checkout.
+    </p>
+  </div>
+  <div class="hero__orb"></div>
+</section>
+
+<section class="panel search-panel">
+  <h2>Find Available Flights</h2>
+  <%= form_with url: flights_path, method: :get, local: true, class: "search-grid" do |f| %>
+    <label>
+      From airport
+      <%= f.collection_select :from_airport_id, @airports, :id, :name, { include_blank: "Any" }, { selected: params[:from_airport_id] } %>
+    </label>
+
+    <label>
+      To airport
+      <%= f.collection_select :to_airport_id, @airports, :id, :name, { include_blank: "Any" }, { selected: params[:to_airport_id] } %>
+    </label>
+
+    <label>
+      Departure date
+      <%= f.date_field :departure_date, value: params[:departure_date] %>
+    </label>
+
+    <div class="search-grid__actions">
+      <%= f.submit "Search Flights", class: "btn btn--primary" %>
+    </div>
+  <% end %>
+</section>
+
+<section class="results">
+  <div class="results__head">
+    <h2>Available Flights</h2>
+    <span><%= @flights.size %> result(s)</span>
+  </div>
+
+  <% if @flights.empty? %>
+    <article class="empty-state">
+      <h3>No matching flights found</h3>
+      <p>Try changing airports or selecting another date.</p>
+    </article>
+  <% else %>
+    <div class="cards">
+      <% @flights.each do |flight| %>
+        <article class="flight-card">
+          <p class="flight-card__route"><%= flight.airport_from.name %> to <%= flight.airport_to.name %></p>
+          <p class="flight-card__time">
+            <strong>Departs:</strong> <%= flight.departure_time.strftime("%d %b %Y, %H:%M") %><br>
+            <strong>Arrives:</strong> <%= flight.arrival_time.strftime("%d %b %Y, %H:%M") %>
+          </p>
+          <p class="flight-card__meta">
+            Airplane: <%= flight.airplane.company.name %> - <%= flight.airplane.model %>
+          </p>
+          <%= link_to "Book This Flight", new_booking_path(flight_id: flight.id), class: "btn btn--dark" %>
+        </article>
+      <% end %>
+    </div>
+  <% end %>
+</section>

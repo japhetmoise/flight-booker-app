@@ -1,0 +1,38 @@
+<% content_for :title, "Flight Booker | Admin Flights" %>
+
+<%= render "admin/nav" %>
+
+<section class="panel">
+  <div class="results__head">
+    <h1>Admin - Manage Flights</h1>
+    <%= link_to "New Flight", new_admin_flight_path, class: "btn btn--dark" %>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Route</th>
+          <th>Departure</th>
+          <th>Arrival</th>
+          <th>Airplane</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @flights.each do |flight| %>
+          <tr>
+            <td><%= flight.airport_from.name %> to <%= flight.airport_to.name %></td>
+            <td><%= flight.departure_time.strftime("%d %b %Y, %H:%M") %></td>
+            <td><%= flight.arrival_time.strftime("%d %b %Y, %H:%M") %></td>
+            <td><%= flight.airplane.company.name %> - <%= flight.airplane.model %></td>
+            <td class="actions">
+              <%= link_to "Edit", edit_admin_flight_path(flight), class: "link" %>
+              <%= button_to "Delete", admin_flight_path(flight), method: :delete, form: { data: { turbo_confirm: "Delete this flight?" } }, class: "link link--danger" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</section>

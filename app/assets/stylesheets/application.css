@@ -1,0 +1,380 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+
+:root {
+	--bg: #f7efe4;
+	--panel: #fffaf4;
+	--ink: #1f2430;
+	--muted: #626b78;
+	--brand: #0e7c86;
+	--brand-2: #e65f4d;
+	--edge: #e8d8c2;
+	--shadow: 0 18px 40px rgba(32, 30, 27, 0.12);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+	color: var(--ink);
+	background:
+		radial-gradient(circle at 92% 8%, rgba(230, 95, 77, 0.26), transparent 32%),
+		radial-gradient(circle at 12% 28%, rgba(14, 124, 134, 0.24), transparent 36%),
+		var(--bg);
+}
+
+.topbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 1rem 1.5rem;
+	border-bottom: 1px solid var(--edge);
+	background: rgba(255, 250, 244, 0.9);
+	backdrop-filter: blur(6px);
+	position: sticky;
+	top: 0;
+	z-index: 10;
+}
+
+.topbar__brand {
+	font-weight: 800;
+	letter-spacing: 0.04em;
+}
+
+.topbar__nav {
+	display: flex;
+	gap: 1rem;
+	align-items: center;
+}
+
+.topbar__nav form {
+	margin: 0;
+}
+
+.topbar__nav a {
+	color: var(--ink);
+	text-decoration: none;
+	font-weight: 600;
+}
+
+.page {
+	width: min(1080px, 92vw);
+	margin: 2rem auto 4rem;
+	display: grid;
+	gap: 1.5rem;
+}
+
+.hero {
+	background: linear-gradient(130deg, #0b5d64, #0e7c86 58%, #e65f4d);
+	color: #fefefe;
+	border-radius: 20px;
+	padding: 2rem;
+	position: relative;
+	overflow: hidden;
+	box-shadow: var(--shadow);
+}
+
+.hero__content {
+	max-width: 46rem;
+}
+
+.hero h1 {
+	margin: 0.2rem 0 0.6rem;
+	line-height: 1.14;
+}
+
+.hero__lead {
+	margin: 0;
+	opacity: 0.94;
+}
+
+.hero__orb {
+	position: absolute;
+	right: -70px;
+	top: -70px;
+	width: 220px;
+	height: 220px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0));
+}
+
+.eyebrow {
+	text-transform: uppercase;
+	letter-spacing: 0.2em;
+	font-size: 0.8rem;
+	margin: 0;
+}
+
+.panel {
+	background: var(--panel);
+	border: 1px solid var(--edge);
+	border-radius: 18px;
+	padding: 1.2rem;
+	box-shadow: var(--shadow);
+}
+
+.search-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+label {
+	display: grid;
+	gap: 0.45rem;
+	font-weight: 600;
+}
+
+input,
+select {
+	width: 100%;
+	border: 1px solid #d5cab7;
+	border-radius: 10px;
+	padding: 0.7rem 0.8rem;
+	background: #fff;
+}
+
+.search-grid__actions {
+	display: flex;
+	align-items: end;
+}
+
+.btn {
+	appearance: none;
+	border: none;
+	border-radius: 999px;
+	padding: 0.68rem 1.05rem;
+	font-weight: 700;
+	text-decoration: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+}
+
+.btn--primary {
+	background: var(--brand);
+	color: #fff;
+}
+
+.btn--dark {
+	background: #2d3d49;
+	color: #fff;
+}
+
+.btn--paypal {
+	background: #f5b948;
+	color: #12284a;
+}
+
+.results__head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+}
+
+.cards {
+	display: grid;
+	gap: 1rem;
+	grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.flight-card {
+	border: 1px solid var(--edge);
+	border-radius: 14px;
+	background: #fff;
+	padding: 1rem;
+	display: grid;
+	gap: 0.7rem;
+}
+
+.flight-card__route {
+	margin: 0;
+	font-weight: 800;
+}
+
+.flight-card__time,
+.flight-card__meta,
+.muted {
+	color: var(--muted);
+}
+
+.form-stack {
+	display: grid;
+	gap: 0.9rem;
+}
+
+.summary {
+	margin: 1rem 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 0.8rem;
+}
+
+.summary div {
+	border: 1px solid var(--edge);
+	border-radius: 12px;
+	padding: 0.8rem;
+	background: #fff;
+}
+
+.summary dt {
+	font-size: 0.82rem;
+	color: var(--muted);
+}
+
+.summary dd {
+	margin: 0.3rem 0 0;
+	font-weight: 700;
+}
+
+.table-wrap {
+	overflow-x: auto;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	min-width: 700px;
+}
+
+th,
+td {
+	text-align: left;
+	border-bottom: 1px solid var(--edge);
+	padding: 0.7rem 0.5rem;
+}
+
+.actions {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+}
+
+.link {
+	border: none;
+	background: none;
+	color: var(--brand);
+	text-decoration: underline;
+	cursor: pointer;
+	padding: 0;
+	font: inherit;
+}
+
+.link--danger {
+	color: #a52f2f;
+}
+
+.flash {
+	width: min(1080px, 92vw);
+	margin: 1rem auto 0;
+	padding: 0.75rem 0.9rem;
+	border-radius: 10px;
+}
+
+.flash--notice {
+	background: #daf6dc;
+}
+
+.flash--alert {
+	background: #ffe0d7;
+}
+
+.error-box {
+	border: 1px solid #efaaaa;
+	background: #fff1f1;
+	border-radius: 10px;
+	padding: 0.8rem;
+}
+
+.empty-state {
+	border: 1px dashed #d2c0a9;
+	border-radius: 12px;
+	padding: 1rem;
+	background: #fff;
+}
+
+.small {
+	font-size: 0.86rem;
+}
+
+/* Admin section nav */
+.admin-nav {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	background: #1a1a2e;
+	border-radius: 12px;
+	padding: 0.6rem 1rem;
+	margin-bottom: 1.25rem;
+	flex-wrap: wrap;
+}
+
+.admin-nav__label {
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.07em;
+	color: #aaa;
+	margin-right: 0.25rem;
+}
+
+.admin-nav__link {
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: #c9d1d9;
+	text-decoration: none;
+	padding: 0.3rem 0.75rem;
+	border-radius: 8px;
+	transition: background 0.15s, color 0.15s;
+}
+
+.admin-nav__link:hover {
+	background: rgba(255,255,255,0.08);
+	color: #fff;
+}
+
+.admin-nav__link--active {
+	background: var(--brand);
+	color: #fff;
+}
+
+/* Narrow panel for forms */
+.panel--narrow {
+	max-width: 540px;
+}
+
+@media (max-width: 880px) {
+	.search-grid {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+@media (max-width: 640px) {
+	.page {
+		width: 94vw;
+		margin-top: 1rem;
+	}
+
+	.topbar {
+		padding: 0.85rem 1rem;
+		flex-direction: column;
+		gap: 0.45rem;
+	}
+
+	.search-grid {
+		grid-template-columns: 1fr;
+	}
+}

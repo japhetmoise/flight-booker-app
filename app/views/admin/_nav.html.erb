@@ -1,0 +1,8 @@
+<%# app/views/admin/_nav.html.erb %>
+<nav class="admin-nav">
+  <span class="admin-nav__label">Admin:</span>
+  <%= link_to "Flights", admin_flights_path, class: "admin-nav__link #{"admin-nav__link--active" if controller_path == "admin/flights"}" %>
+  <%= link_to "Airports", admin_airports_path, class: "admin-nav__link #{"admin-nav__link--active" if controller_path == "admin/airports"}" %>
+  <%= link_to "Airplanes", admin_airplanes_path, class: "admin-nav__link #{"admin-nav__link--active" if controller_path == "admin/airplanes"}" %>
+  <%= link_to "Companies", admin_companies_path, class: "admin-nav__link #{"admin-nav__link--active" if controller_path == "admin/companies"}" %>
+</nav>

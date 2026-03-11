@@ -1,0 +1,41 @@
+<% content_for :title, "Flight Booker | Admin Companies" %>
+
+<%= render "admin/nav" %>
+
+<section class="panel">
+  <div class="results__head">
+    <h1>Admin - Manage Companies</h1>
+    <%= link_to "New Company", new_admin_company_path, class: "btn btn--dark" %>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Airplanes</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @companies.each do |company| %>
+          <tr>
+            <td><%= company.id %></td>
+            <td><%= company.name %></td>
+            <td><%= company.airplanes.count %></td>
+            <td class="actions">
+              <%= link_to "Edit", edit_admin_company_path(company), class: "link" %>
+              <%= button_to "Delete", admin_company_path(company), method: :delete,
+                    form: { data: { turbo_confirm: "Delete company '#{company.name}'? This will fail if it has airplanes." } },
+                    class: "link link--danger" %>
+            </td>
+          </tr>
+        <% end %>
+        <% if @companies.empty? %>
+          <tr><td colspan="4" class="empty-state">No companies yet.</td></tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</section>

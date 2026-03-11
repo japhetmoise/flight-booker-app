@@ -1,0 +1,30 @@
+<%= form_with model: [:admin, airplane], local: true, class: "form-stack" do |f| %>
+  <% if airplane.errors.any? %>
+    <article class="error-box">
+      <h3>Could not save airplane:</h3>
+      <ul>
+        <% airplane.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </article>
+  <% end %>
+
+  <label>
+    Model
+    <%= f.text_field :model, placeholder: "e.g. Boeing 737", required: true %>
+  </label>
+
+  <label>
+    Number of seats
+    <%= f.number_field :seats_number, min: 1, required: true %>
+  </label>
+
+  <label>
+    Airline company
+    <%= f.collection_select :company_id, @companies, :id, :name, include_blank: "Select a company" %>
+  </label>
+
+  <%= f.submit (airplane.new_record? ? "Create Airplane" : "Update Airplane"), class: "btn btn--primary" %>
+  <%= link_to "Cancel", admin_airplanes_path, class: "btn" %>
+<% end %>

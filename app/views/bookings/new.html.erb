@@ -1,0 +1,30 @@
+<% content_for :title, "Flight Booker | Booking Details" %>
+
+<section class="panel">
+  <h1>Confirm Booking</h1>
+  <p class="muted">You are booking this flight with your customer account.</p>
+
+  <dl class="summary">
+    <div>
+      <dt>Route</dt>
+      <dd><%= @flight.airport_from.name %> to <%= @flight.airport_to.name %></dd>
+    </div>
+    <div>
+      <dt>Departure</dt>
+      <dd><%= @flight.departure_time.strftime("%d %b %Y, %H:%M") %></dd>
+    </div>
+    <div>
+      <dt>Arrival</dt>
+      <dd><%= @flight.arrival_time.strftime("%d %b %Y, %H:%M") %></dd>
+    </div>
+    <div>
+      <dt>Total</dt>
+      <dd>$<%= @price_usd %></dd>
+    </div>
+  </dl>
+
+  <%= form_with url: bookings_path, method: :post, local: true, class: "form-stack" do |f| %>
+    <%= hidden_field_tag :flight_id, @flight.id %>
+    <%= f.submit "Continue to Billing", class: "btn btn--primary" %>
+  <% end %>
+</section>

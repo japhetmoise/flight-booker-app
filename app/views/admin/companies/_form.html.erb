@@ -1,0 +1,20 @@
+<%= form_with model: [:admin, company], local: true, class: "form-stack" do |f| %>
+  <% if company.errors.any? %>
+    <article class="error-box">
+      <h3>Could not save company:</h3>
+      <ul>
+        <% company.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </article>
+  <% end %>
+
+  <label>
+    Company name
+    <%= f.text_field :name, placeholder: "e.g. RwandAir", required: true %>
+  </label>
+
+  <%= f.submit (company.new_record? ? "Create Company" : "Update Company"), class: "btn btn--primary" %>
+  <%= link_to "Cancel", admin_companies_path, class: "btn" %>
+<% end %>

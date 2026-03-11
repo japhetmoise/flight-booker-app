@@ -1,0 +1,28 @@
+<% content_for :title, "Flight Booker | Payment Success" %>
+
+<section class="panel">
+  <h1>Payment Successful</h1>
+  <p class="muted">Your booking has been confirmed.</p>
+
+  <dl class="summary">
+    <div>
+      <dt>Payment reference</dt>
+      <dd><%= @reference %></dd>
+    </div>
+    <% if @pending_booking.present? %>
+      <div>
+        <dt>Passenger</dt>
+        <dd><%= @pending_booking.customer.first_name %> <%= @pending_booking.customer.last_name %></dd>
+      </div>
+      <div>
+        <dt>Total paid</dt>
+        <dd>$<%= @pending_booking.total_amount %></dd>
+      </div>
+    <% end %>
+  </dl>
+
+  <div class="billing__actions">
+    <%= link_to "Back to Flights", root_path, class: "btn btn--primary" %>
+    <%= link_to "View My Bookings", bookings_path, class: "btn btn--dark" %>
+  </div>
+</section>

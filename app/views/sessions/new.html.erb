@@ -1,0 +1,21 @@
+<% content_for :title, "Flight Booker | Login" %>
+
+<section class="panel">
+  <h1>Customer Login</h1>
+
+  <%= form_with url: login_path, method: :post, local: true, class: "form-stack" do |f| %>
+    <label>
+      Email
+      <%= f.email_field :email, required: true %>
+    </label>
+
+    <label>
+      Password
+      <%= f.password_field :password, required: true %>
+    </label>
+
+    <%= f.submit "Login", class: "btn btn--primary" %>
+  <% end %>
+
+  <p class="muted small">No account yet? <%= link_to "Create one", signup_path %></p>
+</section>

@@ -1,0 +1,11 @@
+<% content_for :title, "Flight Booker | Payment Cancelled" %>
+
+<section class="panel">
+  <h1>Payment Cancelled</h1>
+  <p class="muted">No payment was processed. You can return to billing and try again.</p>
+
+  <div class="billing__actions">
+    <%= link_to "Return to Billing", billing_path, class: "btn btn--primary" %>
+    <%= link_to "Back to Flights", root_path, class: "btn btn--dark" %>
+  </div>
+</section>

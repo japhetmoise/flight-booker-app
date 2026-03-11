@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Flight Booker App" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Flight Booker App">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+  </head>
+
+  <body>
+    <header class="topbar">
+      <div class="topbar__brand">Flight Booker</div>
+      <nav class="topbar__nav">
+        <%= link_to "Search Flights", root_path %>
+        <% if logged_in? && current_user.user_type == "customer" %>
+          <%= link_to "My Bookings", bookings_path %>
+        <% end %>
+        <% if logged_in? && current_user.user_type == "admin" %>
+          <%= link_to "Admin Panel", admin_root_path %>
+        <% end %>
+        <% if logged_in? %>
+          <%= button_to "Logout", logout_path, method: :delete, class: "link" %>
+        <% else %>
+          <%= link_to "Login", login_path %>
+          <%= link_to "Sign Up", signup_path %>
+        <% end %>
+      </nav>
+    </header>
+
+    <% flash.each do |key, value| %>
+      <p class="flash flash--<%= key %>"><%= value %></p>
+    <% end %>
+
+    <main class="page">
+      <%= yield %>
+    </main>
+  </body>
+</html>

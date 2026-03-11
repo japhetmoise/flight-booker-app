@@ -1,0 +1,31 @@
+<% content_for :title, "Flight Booker | Billing" %>
+
+<section class="panel billing">
+  <h1>Billing Summary</h1>
+  <p class="muted">Review booking details and proceed with PayPal Express checkout.</p>
+
+  <dl class="summary">
+    <div>
+      <dt>Passenger</dt>
+      <dd><%= @pending_booking.customer.first_name %> <%= @pending_booking.customer.last_name %></dd>
+    </div>
+    <div>
+      <dt>Email</dt>
+      <dd><%= @pending_booking.customer.email %></dd>
+    </div>
+    <div>
+      <dt>Route</dt>
+      <dd><%= @pending_booking.flight.airport_from.name %> to <%= @pending_booking.flight.airport_to.name %></dd>
+    </div>
+    <div>
+      <dt>Total</dt>
+      <dd>$<%= @pending_booking.total_amount %></dd>
+    </div>
+  </dl>
+
+  <div class="billing__actions">
+    <%= button_to "Pay with PayPal Express", checkout_billing_path, method: :post, class: "btn btn--paypal" %>
+    <%= link_to "Cancel payment", cancel_billing_path, class: "link" %>
+    <p class="muted small">Checkout is currently simulated. Replace the billing controller checkout action with paypal-express gem API calls.</p>
+  </div>
+</section>

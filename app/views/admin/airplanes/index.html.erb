@@ -1,0 +1,45 @@
+<% content_for :title, "Flight Booker | Admin Airplanes" %>
+
+<%= render "admin/nav" %>
+
+<section class="panel">
+  <div class="results__head">
+    <h1>Admin - Manage Airplanes</h1>
+    <%= link_to "New Airplane", new_admin_airplane_path, class: "btn btn--dark" %>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Model</th>
+          <th>Company</th>
+          <th>Seats</th>
+          <th>Flights</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @airplanes.each do |airplane| %>
+          <tr>
+            <td><%= airplane.id %></td>
+            <td><%= airplane.model %></td>
+            <td><%= airplane.company.name %></td>
+            <td><%= airplane.seats_number %></td>
+            <td><%= airplane.flights.count %></td>
+            <td class="actions">
+              <%= link_to "Edit", edit_admin_airplane_path(airplane), class: "link" %>
+              <%= button_to "Delete", admin_airplane_path(airplane), method: :delete,
+                    form: { data: { turbo_confirm: "Delete airplane '#{airplane.model}'? This will fail if it has flights." } },
+                    class: "link link--danger" %>
+            </td>
+          </tr>
+        <% end %>
+        <% if @airplanes.empty? %>
+          <tr><td colspan="6" class="empty-state">No airplanes yet.</td></tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</section>

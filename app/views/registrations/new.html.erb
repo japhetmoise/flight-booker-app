@@ -1,0 +1,41 @@
+<% content_for :title, "Flight Booker | Sign Up" %>
+
+<section class="panel">
+  <h1>Create Customer Account</h1>
+
+  <%= form_with url: signup_path, method: :post, local: true, class: "form-stack" do |f| %>
+    <label>
+      First name
+      <%= f.text_field :first_name, name: "customer[first_name]", required: true %>
+    </label>
+
+    <label>
+      Last name
+      <%= f.text_field :last_name, name: "customer[last_name]", required: true %>
+    </label>
+
+    <label>
+      Email
+      <%= f.email_field :email, name: "customer[email]", required: true %>
+    </label>
+
+    <label>
+      Identification number
+      <%= f.text_field :identification_number, name: "customer[identification_number]", required: true %>
+    </label>
+
+    <label>
+      Phone
+      <%= f.telephone_field :phone, name: "customer[phone]" %>
+    </label>
+
+    <label>
+      Password
+      <%= f.password_field :password, required: true %>
+    </label>
+
+    <%= f.submit "Create Account", class: "btn btn--primary" %>
+  <% end %>
+
+  <p class="muted small">Already registered? <%= link_to "Log in", login_path %></p>
+</section>

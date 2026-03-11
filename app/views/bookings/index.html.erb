@@ -1,0 +1,42 @@
+<% content_for :title, "Flight Booker | My Bookings" %>
+
+<section class="panel">
+  <div class="results__head">
+    <h1>My Bookings</h1>
+    <%= link_to "Find Flights", root_path, class: "btn btn--dark" %>
+  </div>
+
+  <% if @bookings.blank? %>
+    <article class="empty-state">
+      <h3>No bookings yet</h3>
+      <p>Search and book your first flight.</p>
+    </article>
+  <% else %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Booked At</th>
+            <th>Route</th>
+            <th>Departure</th>
+            <th>Status</th>
+            <th>Total</th>
+            <th>Reference</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @bookings.each do |booking| %>
+            <tr>
+              <td><%= booking.created_at.strftime("%d %b %Y, %H:%M") %></td>
+              <td><%= booking.flight.airport_from.name %> to <%= booking.flight.airport_to.name %></td>
+              <td><%= booking.flight.departure_time.strftime("%d %b %Y, %H:%M") %></td>
+              <td><%= booking.status.capitalize %></td>
+              <td>$<%= booking.total_amount %></td>
+              <td><%= booking.payment_reference.presence || "-" %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+</section>
