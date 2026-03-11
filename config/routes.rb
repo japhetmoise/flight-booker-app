@@ -35,4 +35,16 @@ Rails.application.routes.draw do
     resources :airplanes, except: [:show]
     resources :companies, except: [:show]
   end
+
+  namespace :api do
+    namespace :v1 do
+      resources :airports
+      resources :companies
+      resources :airplanes
+      resources :customers
+      resources :users
+      resources :flights
+      resources :bookings
+    end
+  end
 end
